@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Pig Game</title>
+  
+</head>
+
+<body>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  
+  <div class="game-mode-overlay" id="gameModeOverlay">
+    <div class="game-mode-selection">
+      <h2 class="mode-title">🎮 Choose Game Mode</h2>
+      <div class="mode-buttons">
+        <button class="mode-button" onclick="startGame('human')">
+          👥 Human vs Human
+        </button>
+        <button class="mode-button" onclick="startGame('computer')">
+          🤖 Human vs Computer
+        </button>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="turn-notification" id="turnNotification">
+    <div class="notification-content">
+      <h3 class="notification-title">🎯 Your Turn!</h3>
+      <p class="notification-message" id="notificationMessage">Player 1, it's your turn to play!</p>
+      <button class="notification-button" onclick="hideTurnNotification()">Let's Play!</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="player-section player-0 active">
+      <h3 class="player-name" id="name--0">Player 1</h3>
+      <p class="player-total-score" id="score--0">0</p>
+      <div class="player-current-box">
+        <p class="player-current-label">Current</p>
+        <p class="player-current-score" id="current--0">0</p>
+      </div>
+    </section>
+
+    <section class="dice-section">
+      <button class="game-button btn-new">🔄 New Game</button>
+
+      <div class="dice-container">
+        <div class="dice-cube" >
+          <img src="dice-1.png" alt="" id="dice">
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="game-button btn-roll">🎲 Roll Dice</button>
+        <button class="game-button btn-hold">🤲🏽 Hold</button>
+      </div>
+    </section>
+
+    <section class="player-section player-1">
+      <h3 class="player-name" id="name--1">Player 2</h3>
+      <p class="player-total-score" id="score--1">0</p>
+      <div class="player-current-box">
+        <p class="player-current-label">Current</p>
+        <p class="player-current-score" id="current--1">0</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="winner-overlay" id="winnerOverlay">
+    <div class="winner-message">
+      <h2 class="winner-title">🏆 Congratulations!</h2>
+      <p class="winner-subtitle">Player <span id="winnerName">1</span> Wins!</p>
+      <button class="game-button btn-new" onclick="newGame()">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
